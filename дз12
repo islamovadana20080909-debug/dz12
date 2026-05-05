@@ -1,0 +1,97 @@
+import random
+import time
+
+def linear_search(arr, target):
+
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+
+def binary_search(arr, target):
+
+    left = 0
+    right = len(arr) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+def main():
+    print("=" * 60)
+    print("СРАВНЕНИЕ ЛИНЕЙНОГО И БИНАРНОГО ПОИСКА")
+    print("=" * 60)
+    
+    print("\n🔹 Шаг 1: Создание списка из 1 000 000 случайных чисел...")
+    size = 1_000_000
+    arr = [random.randint(1, 1_000_000) for _ in range(size)]
+    print(f"   ✅ Список создан. Размер: {len(arr):,} элементов")
+    
+    # Берем число из середины списка, чтобы оно точно существовало
+    target_index = random.randint(0, size - 1)
+    target = arr[target_index]
+    print(f"\n🔹 Шаг 2: Ищем число {target} (индекс в исходном списке: {target_index})")
+    
+    print("\n🔹 Шаг 3: Линейный поиск...")
+    start_time = time.time()
+    linear_result = linear_search(arr, target)
+    linear_time = time.time() - start_time
+    
+    if linear_result != -1:
+        print(f"   ✅ Найден на позиции {linear_result}")
+    else:
+        print(f"   ❌ Не найден (ошибка!)")
+    print(f"   ⏱ Время: {linear_time:.6f} секунд")
+    
+    print("\n🔹 Шаг 4: Сортировка списка (нужно для бинарного поиска)...")
+    start_time = time.time()
+    arr_sorted = sorted(arr)
+    sort_time = time.time() - start_time
+    print(f"   ✅ Список отсортирован")
+    print(f"   ⏱ Время сортировки: {sort_time:.6f} секунд")
+    
+    print("\n🔹 Шаг 5: Бинарный поиск...")
+    start_time = time.time()
+    binary_result = binary_search(arr_sorted, target)
+    binary_time = time.time() - start_time
+    
+    if binary_result != -1:
+        print(f"   ✅ Найден на позиции {binary_result}")
+    else:
+        print(f"   ❌ Не найден (ошибка!)")
+    print(f"   ⏱ Время: {binary_time:.6f} секунд")
+    
+    print("\n" + "=" * 60)
+    print("📊 РЕЗУЛЬТАТЫ СРАВНЕНИЯ")
+    print("=" * 60)
+    
+    print(f"\n{'Метод поиска':<20} {'Время (сек)':<15} {'Скорость':<15}")
+    print("-" * 50)
+    print(f"{'Линейный поиск':<20} {linear_time:<15.6f} {'медленно':<15}")
+    print(f"{'Бинарный поиск':<20} {binary_time:<15.6f} {'быстро':<15}")
+    print(f"{'Сортировка':<20} {sort_time:<15.6f} {'однократно':<15}")
+    
+    # Скорость во сколько раз
+    if binary_time > 0:
+        speedup = linear_time / binary_time
+        print(f"\n🚀 Бинарный поиск быстрее линейного в {speedup:.0f} раз!")
+    
+    # Объяснение
+    print("\n" + "=" * 60)
+    print("💡 ПОЧЕМУ ТАКАЯ РАЗНИЦА?")
+    print("=" * 60)
+    print("""
+    """)
+    
+    print("\n" + "=" * 60)
+    print("✅ Домашнее задание выполнено!")
+    print("=" * 60)
+
+if __name__ == "__main__":
+    main()
